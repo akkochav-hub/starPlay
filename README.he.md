@@ -1,7 +1,7 @@
 <div dir="rtl">
 
 # starPlay
-אתר משחקים ‏- פיתוח Full-Stack, פרויקט ב (JavaScript ו-DOM).
+אתר משחקים, פרויקט תחביב (JavaScript ו-DOM).
 
 **לכניסה לאתר: [starPlay](https://akkochav-hub.github.io/starPlay/)**
 
@@ -17,9 +17,8 @@
 ## האתר באינטרנט (GitHub Pages)
 האתר מתפרסם מהענף `main`: כל push מעדכן אותו תוך כמה דקות.
 פתיחה וסגירה עושה בעל המאגר, ב[עמוד ההגדרות של האתר](https://github.com/akkochav-hub/starPlay/settings/pages):
-- ‏**סגירה:** ליד "Your site is live at" לוחצים על שלוש הנקודות, ובוחרים **Unpublish site**.
+- ‏**סגירה:** תחת **Branch** בוחרים **None**, ולוחצים **Save**.
 - ‏**פתיחה:** תחת **Branch** בוחרים `main` ו-`/ (root)`, ולוחצים **Save**.
-  אם האתר נסגר בעבר, הוא חוזר אחרי ה-push הבא.
 
 סגירת האתר לא משנה את המאגר. המשתמשים והשיאים של כל מבקר נשארים בדפדפן שלו.
 

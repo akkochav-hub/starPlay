@@ -20,7 +20,7 @@ const OBJECT_SIZE = 30;
 const BASKET_STEP = 20;          // pixels per arrow key press
 const FRAME_MS = 30;             // the game moves every 30 ms
 const START_LIVES = 3;
-const ARROW_HOLD_MS = 300;       // hold an arrow button this long to keep moving
+const ARROW_HOLD_MS = 150;       // hold an arrow button this long to keep moving
 const ARROW_REPEAT_MS = 33;      // then one step every 33 ms, like a keyboard
 
 // ---------- options for the settings window ----------
@@ -32,8 +32,8 @@ const LEVELS = {
 
 const GOOD_OBJECTS = {
   star:    { name: "כוכב",  emoji: "⭐" },
-  apple:   { name: "תפוח",  emoji: "🍎" },
-  diamond: { name: "יהלום", emoji: "💎" }
+  diamond: { name: "יהלום", emoji: "💎" },
+  apple:   { name: "תפוח",  emoji: "🍎" }
 };
 
 const BAD_OBJECTS = {
@@ -152,13 +152,15 @@ window.addEventListener("resize", fitToScreen);
 startButton.addEventListener("click", startGame);
 
 pauseButton.addEventListener("click", function () {
-  if (isPaused) {
-    startTimers();
-  } else {
-    stopTimers();
+  setPaused(!isPaused);
+});
+
+// Leaving the tab pauses the game, because the browser slows down timers in a
+// hidden tab. The player continues with the button, when ready.
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden && canMove()) {
+    setPaused(true);
   }
-  isPaused = !isPaused;
-  drawGame();
 });
 
 stopButton.addEventListener("click", endGame);
@@ -190,6 +192,16 @@ function startGame() {
   if (IS_TOUCH) {
     gameFrame.scrollIntoView({ behavior: "smooth", block: "center" });
   }
+}
+
+function setPaused(paused) {
+  if (paused) {
+    stopTimers();
+  } else {
+    startTimers();
+  }
+  isPaused = paused;
+  drawGame();
 }
 
 // True while the basket may move

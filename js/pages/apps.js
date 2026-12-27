@@ -157,11 +157,10 @@ function buildScoresControls() {
 
 // Build the table header row from playableGames
 function buildScoresHeader() {
-  let headers = ["#", "שחקן"];
+  let headers = ["#", "שחקן", "משחקים", "כניסות", "כניסה אחרונה"];
   playableGames.forEach(function (game) {
     headers.push(game.title);
   });
-  headers.push("משחקים", "כניסות", "כניסה אחרונה");
 
   let row = document.createElement("tr");
   headers.forEach(function (text) {
@@ -193,16 +192,15 @@ function showScores(sortKey) {
   players.forEach(function (player, index) {
     let place = index < MEDALS.length ? MEDALS[index] : index + 1;
     let totalPlays = 0;
-    let cells = [place, player.fullName];
+    let bestScores = [];
 
     playableGames.forEach(function (game) {
       let stats = player.games[game.key];
-      cells.push(stats.best);
+      bestScores.push(stats.best);
       totalPlays += stats.plays;
     });
 
-    cells.push(totalPlays, player.loginCount, player.lastLogin || "-");
-
+    let cells = [place, player.fullName, totalPlays, player.loginCount, player.lastLogin || "-"].concat(bestScores);
     let row = addTableRow(tableBody, cells);
     if (player.id === currentUser.id) {
       row.className = "me";

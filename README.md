@@ -1,5 +1,5 @@
 # starPlay
-A games website - Full-Stack Web Development, project 2 (JavaScript + DOM).
+A games website - a hobby project (JavaScript + DOM).
 
 **Play online: [akkochav-hub.github.io/starPlay](https://akkochav-hub.github.io/starPlay/)**
 
@@ -15,9 +15,8 @@ Or play online, with the link above, also on a phone. Each way keeps its own use
 ## The online site (GitHub Pages)
 The site is published from the `main` branch: every push updates it within a few minutes.
 Opening and closing it is done by the repository owner, in [Settings > Pages](https://github.com/akkochav-hub/starPlay/settings/pages):
-- **Close:** next to "Your site is live at", click the three dots and choose **Unpublish site**.
+- **Close:** under **Branch** choose **None**, and click **Save**.
 - **Open:** under **Branch** choose `main` and `/ (root)`, and click **Save**.
-  If the site was closed before, it comes back after the next push.
 
 Closing the site does not change the repository. Each visitor's users and scores stay in their own browser.
 
