@@ -41,6 +41,7 @@ let board = document.getElementById("board");
 let levelNameText = document.getElementById("levelName");
 let minesLeftText = document.getElementById("minesLeft");
 let timeText = document.getElementById("time");
+let scoreText = document.getElementById("score");
 let bestText = document.getElementById("best");
 let messageText = document.getElementById("message");
 let instructionsText = document.getElementById("instructions");
@@ -220,6 +221,7 @@ function startClock() {
   clockTimer = setInterval(function () {
     seconds++;
     timeText.textContent = seconds;
+    drawScore();
   }, CLOCK_MS);
 }
 
@@ -284,13 +286,22 @@ function drawBoard() {
   }
 
   minesLeftText.textContent = getMinesLeft(game);
+  drawScore();
   updateStatusMessage();
+}
+
+// The score for winning right now - it goes down every second, and is 0 after a loss
+function drawScore() {
+  scoreText.textContent = game.status === "lost" ? 0 : getScoreForWin(game, seconds);
 }
 
 function updateControls() {
   let flagIcon = FLAGS[settings.flag].emoji;
   let playing = game !== null && game.status === "playing";
 
+  // No new game while the settings window is open: the choices are not saved yet
+  startBtn.disabled = settingsOpen;
+  settingsBtn.disabled = settingsOpen;
   pauseBtn.disabled = !playing || settingsOpen;
   pauseBtn.textContent = isPaused ? "המשך" : "השהה";
   pauseCover.classList.toggle("hidden", !isPaused);
@@ -355,7 +366,9 @@ function applySettings() {
   instructionsText.append(
     "לחץ כדי לפתוח משבצת, " + (IS_TOUCH ? "ובמצב דגל" : "קליק ימני (או מצב דגל)") + " לסימון " + flagIcon + ".",
     document.createElement("br"),
-    "לחיצה על מספר שכל הדגלים סביבו מסומנים פותחת את שאר המשבצות סביבו."
+    "לחיצה על מספר שכל הדגלים סביבו מסומנים פותחת את שאר המשבצות סביבו.",
+    document.createElement("br"),
+    "הניקוד יורד בנקודה בכל שנייה, ומקבלים אותו רק בניצחון."
   );
 
   if (game !== null) {

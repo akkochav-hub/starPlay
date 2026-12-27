@@ -226,11 +226,16 @@ function getMinesLeft(game) {
   return game.mines - game.flaggedCount;
 }
 
-// Score on win: mines * 50 - seconds, with a floor of mines * 10 (0 if not won)
+// Final score: 0 if the game was not won
 function calcMinesweeperScore(game, seconds) {
   if (game.status !== "won") {
     return 0;
   }
+  return getScoreForWin(game, seconds);
+}
+
+// The score for winning right now: mines * 50 - seconds, with a floor of mines * 10
+function getScoreForWin(game, seconds) {
   let base = game.mines * SCORE_PER_MINE;
   let floor = game.mines * MIN_SCORE_PER_MINE;
   return Math.max(base - seconds, floor);
@@ -249,6 +254,7 @@ if (typeof module !== "undefined") {
     chordCell,
     toggleFlag,
     getMinesLeft,
-    calcMinesweeperScore
+    calcMinesweeperScore,
+    getScoreForWin
   };
 }

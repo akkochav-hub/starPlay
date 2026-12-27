@@ -1,6 +1,7 @@
 :root {
   --dark-blue: #1B1F3B;
   --accent-gold: #FFD35C;
+  --exit-orange: #E8833A;
   --secondary-brown: #6B4226;
   --light-cream: #FFF8E7;
   --text-gray: #2B2B2B;
@@ -71,7 +72,7 @@ header img {
 .user-box button {
   margin-top: 0;
   font-size: 14px;
-  background-color: #E8833A;
+  background-color: var(--exit-orange);
   color: white;
 }
 

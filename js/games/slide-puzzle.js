@@ -42,6 +42,7 @@ let board = document.getElementById("board");
 let levelNameText = document.getElementById("levelName");
 let movesText = document.getElementById("moves");
 let timeText = document.getElementById("time");
+let scoreText = document.getElementById("score");
 let bestText = document.getElementById("best");
 let progressBar = document.getElementById("progressBar");
 let message = document.getElementById("message");
@@ -135,6 +136,7 @@ function startGame() {
   hints = 0;
   movesText.textContent = moves;
   timeText.textContent = seconds;
+  drawScore();
   message.textContent = "";
   message.className = "";
   board.classList.remove("solved");
@@ -227,6 +229,7 @@ function swapWithEmpty(cell) {
 function countMove() {
   moves++;
   movesText.textContent = moves;
+  drawScore();
 
   if (!clockStarted) {
     startClock();
@@ -241,6 +244,7 @@ function startClock() {
   clockTimer = setInterval(function () {
     seconds++;
     timeText.textContent = seconds;
+    drawScore();
   }, CLOCK_MS);
 }
 
@@ -308,6 +312,7 @@ function showHint() {
     return;
   }
   hints++;
+  drawScore();
   board.classList.add("peek");
   hintTimer = setTimeout(function () {
     endHint();
@@ -433,8 +438,16 @@ function updateBoard() {
   progressBar.textContent = percent + "%";
 }
 
+// The score for solving the puzzle right now - it goes down during the game
+function drawScore() {
+  scoreText.textContent = calcScore();
+}
+
 // Buttons and the pause cover, by the state of the game
 function updateControls() {
+  // No new game while the settings window is open: the choices are not saved yet
+  startBtn.disabled = settingsOpen;
+  settingsBtn.disabled = settingsOpen;
   undoBtn.disabled = !canPlay() || moveHistory.length === 0;
   hintBtn.disabled = !canPlay() || hintTimer !== null;
   pauseBtn.disabled = !playing || !clockStarted || settingsOpen;
@@ -479,6 +492,8 @@ function applySettings() {
   instructionsText.textContent = "";
   instructionsText.append(
     "הרכב מחדש את " + picture.description + ". לחץ על חלק שצמוד למשבצת הריקה" + (IS_TOUCH ? "." : ", או השתמש בחצים."),
+    document.createElement("br"),
+    "הניקוד יורד תוך כדי המשחק: " + MOVE_PENALTY + " לכל צעד ו-" + SECOND_PENALTY + " לכל שנייה.",
     document.createElement("br"),
     "רמז מציג את התמונה המלאה ל-" + HINT_SECONDS + " שניות ועולה " + HINT_PENALTY + " נקודות."
   );
