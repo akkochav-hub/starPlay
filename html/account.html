@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/account.css">
+  <link rel="icon" href="../media/images/logo.png">
+  <link rel="manifest" href="../manifest.json">
+  <title>starPlay - פרטי משתמש</title>
+</head>
+<body>
+  <!-- Header and footer are filled by layout.js -->
+  <header id="site-header"></header>
+  <main>
+    <!-- Account details - filled and saved by account.js -->
+    <h2>פרטי משתמש</h2>
+    <form id="accountForm">
+      <label for="username">שם משתמש</label>
+      <input type="text" id="username" required>
+
+      <label for="fullName">שם מלא</label>
+      <input type="text" id="fullName" required>
+
+      <label for="email">מייל</label>
+      <input type="email" id="email" required>
+
+      <div class="password-label-row">
+        <label for="newPassword">סיסמה חדשה (לא חובה)</label>
+        <label class="show-password">
+          <input type="checkbox" class="password-toggle" data-target="newPassword"> הצג
+        </label>
+      </div>
+      <input type="password" id="newPassword" autocomplete="new-password">
+
+      <div class="password-label-row">
+        <label for="confirmPassword">אימות סיסמה חדשה</label>
+        <label class="show-password">
+          <input type="checkbox" class="password-toggle" data-target="confirmPassword"> הצג
+        </label>
+      </div>
+      <input type="password" id="confirmPassword" autocomplete="new-password">
+
+      <div class="password-label-row">
+        <label for="currentPassword">סיסמה נוכחית - לאישור השינויים</label>
+        <label class="show-password">
+          <input type="checkbox" class="password-toggle" data-target="currentPassword"> הצג
+        </label>
+      </div>
+      <input type="password" id="currentPassword" autocomplete="current-password" required>
+
+      <button type="submit">שמור שינויים</button>
+      <p id="message"></p>
+    </form>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="../js/common/games-list.js"></script>
+  <script src="../js/common/storage.js"></script>
+  <script src="../js/common/session.js"></script>
+  <script src="../js/common/layout.js"></script>
+  <script src="../js/pages/account.js"></script>
+</body>
+</html>

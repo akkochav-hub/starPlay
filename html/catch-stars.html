@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/catch-stars.css">
+  <link rel="icon" href="../media/images/logo.png">
+  <link rel="manifest" href="../manifest.json">
+  <title>starPlay - משחק תנועה</title>
+</head>
+<body>
+  <!-- Header and footer are filled by layout.js -->
+  <header id="site-header"></header>
+  <main>
+    <h2>תפוס כוכבים</h2>
+
+    <div id="controls">
+      <button id="settingsBtn">⚙️ הגדרות משחק</button>
+      <button id="startBtn">התחל</button>
+      <button id="pauseBtn" disabled>השהה</button>
+      <button id="stopBtn" disabled>הפסק</button>
+    </div>
+
+    <!-- Numbers are filled by catch-stars.js -->
+    <div id="status">
+      <span>רמה: <b id="levelName"></b></span>
+      <span>ניקוד: <b id="score"></b></span>
+      <span>חיים: <b id="lives"></b></span>
+      <span>שיא: <b id="best"></b></span>
+    </div>
+
+    <!-- Sizes are set by catch-stars.js, from one set of constants -->
+    <div id="gameFrame">
+      <!-- Always 600x450 inside; on a narrow screen the whole area is drawn smaller -->
+      <div id="gameArea">
+        <div id="basket"></div>
+      </div>
+
+      <!-- Settings window - the choices are built by catch-stars.js -->
+      <div id="settingsOverlay" class="hidden">
+        <div id="settingsPanel">
+          <h3>הגדרות משחק</h3>
+
+          <p class="settings-label">רמה</p>
+          <div id="levelChoices" class="choices"></div>
+
+          <p class="settings-label">פריט לתפוס</p>
+          <div id="goodChoices" class="choices"></div>
+
+          <p class="settings-label">פריט להתחמק ממנו</p>
+          <div id="badChoices" class="choices"></div>
+
+          <p class="settings-label">צבע רקע</p>
+          <div id="backgroundChoices" class="choices"></div>
+
+          <!-- Shown only on touch screens -->
+          <div id="controlSection" class="hidden">
+            <p class="settings-label">שליטה בסל</p>
+            <div id="controlChoices" class="choices"></div>
+          </div>
+
+          <div class="settings-buttons">
+            <button id="saveSettingsBtn">שמור</button>
+            <button id="cancelSettingsBtn" class="secondary">בטל</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrow buttons for touch screens -->
+    <div id="touchArrows" class="hidden">
+      <button id="leftArrowBtn" type="button" aria-label="שמאלה">◀&#xFE0E;</button>
+      <button id="rightArrowBtn" type="button" aria-label="ימינה">▶&#xFE0E;</button>
+    </div>
+
+    <p id="message"></p>
+    <p id="instructions"></p>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="../js/common/games-list.js"></script>
+  <script src="../js/common/storage.js"></script>
+  <script src="../js/common/session.js"></script>
+  <script src="../js/common/layout.js"></script>
+  <script src="../js/common/game-settings.js"></script>
+  <script src="../js/games/catch-stars.js"></script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+:root {
+  --dark-blue: #1B1F3B;
+  --accent-gold: #FFD35C;
+  --secondary-brown: #6B4226;
+  --light-cream: #FFF8E7;
+  --text-gray: #2B2B2B;
+  --error-red: #C0392B;
+  --success-green: #2E7D32;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--light-cream);
+  font-family: Arial, sans-serif;
+  color: var(--text-gray);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+}
+
+h2 {
+  color: var(--secondary-brown);
+}
+
+/* Header and footer - built by layout.js */
+header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--dark-blue);
+  padding: 10px 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+header h1 {
+  color: var(--accent-gold);
+  font-size: 28px;
+  margin: 0;
+}
+
+header img {
+  height: 50px;
+}
+
+.user-box {
+  color: var(--light-cream);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-box button {
+  margin-top: 0;
+  font-size: 14px;
+  background-color: #E8833A;
+  color: white;
+}
+
+/* Header links look like the logout button */
+.user-box a {
+  padding: 10px 24px;
+  background-color: var(--accent-gold);
+  color: var(--dark-blue);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.user-box a:hover {
+  transform: scale(1.05);
+}
+
+/* Greeting in the middle of the header */
+.user-box span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+}
+
+/* Narrow screens: greeting goes back next to the buttons */
+@media (max-width: 900px) {
+  .user-box span {
+    position: static;
+    transform: none;
+  }
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+footer {
+  background-color: var(--dark-blue);
+  color: var(--light-cream);
+  text-align: center;
+  padding: 15px;
+}
+
+/* Shared form style (login, register) */
+form {
+  max-width: 450px;
+  margin: 0 auto;
+  background-color: white;
+  border: 2px solid var(--secondary-brown);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+form label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+form input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--secondary-brown);
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+/* Toggle switch for showing the password */
+.show-password {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+}
+
+.show-password input {
+  appearance: none;
+  width: 36px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background-color: #ccc;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.show-password input::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: white;
+  transition: right 0.2s;
+}
+
+.show-password input:checked {
+  background-color: var(--accent-gold);
+}
+
+.show-password input:checked::before {
+  right: 18px;
+}
+
+button {
+  margin-top: 16px;
+  padding: 10px 24px;
+  background-color: var(--accent-gold);
+  color: var(--dark-blue);
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Messages shown by JS */
+.message-error {
+  color: var(--error-red);
+}
+
+.message-success {
+  color: var(--success-green);
+}
+
+/* Shared game settings window and pause cover */
+.hidden {
+  display: none !important;
+}
+
+#pauseCover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent-gold);
+  background-color: var(--dark-blue);
+  border-radius: 10px;
+}
+
+#settingsOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.55);
+  border-radius: 10px;
+}
+
+#settingsPanel {
+  width: 90%;
+  max-width: 420px;
+  max-height: 92%;
+  overflow-y: auto;
+  background-color: var(--light-cream);
+  border: 2px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 16px 20px;
+  text-align: center;
+}
+
+#settingsPanel h3 {
+  margin: 0 0 8px;
+  color: var(--secondary-brown);
+}
+
+.settings-label {
+  margin: 12px 0 6px;
+  font-weight: bold;
+}
+
+.settings-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--secondary-brown);
+}
+
+.settings-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choices button {
+  margin-top: 0;
+  padding: 6px 14px;
+  background-color: white;
+  border: 2px solid transparent;
+  font-size: 15px;
+}
+
+.choices button.selected {
+  border-color: var(--secondary-brown);
+  background-color: var(--accent-gold);
+}
+
+.color-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-left: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  vertical-align: middle;
+}
+
+.settings-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.settings-buttons button {
+  margin-top: 0;
+}
+
+button.secondary {
+  background-color: #ddd;
+}
+
+/* ---------- phones and narrow screens ---------- */
+@media (max-width: 700px) {
+  header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+
+  header img {
+    height: 38px;
+  }
+
+  /* The greeting gets its own line, above the buttons */
+  .user-box {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .user-box span {
+    width: 100%;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .user-box a,
+  .user-box button {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  main {
+    padding: 12px;
+  }
+}
+
+/* Small boards can't hold the settings window, so it covers the whole screen */
+@media (max-width: 700px), (pointer: coarse) {
+  #settingsOverlay {
+    position: fixed;
+    z-index: 100;
+    border-radius: 0;
+  }
+
+  #settingsPanel {
+    max-height: 96%;
+    overscroll-behavior: contain;
+  }
+}

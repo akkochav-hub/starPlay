@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/slide-puzzle.css">
+  <link rel="icon" href="../media/images/logo.png">
+  <link rel="manifest" href="../manifest.json">
+  <title>starPlay - משחק לוגיקה</title>
+</head>
+<body>
+  <!-- Header and footer are filled by layout.js -->
+  <header id="site-header"></header>
+  <main>
+    <h2>פאזל הזזה</h2>
+
+    <div id="controls">
+      <button id="settingsBtn">⚙️ הגדרות משחק</button>
+      <button id="startBtn">משחק חדש</button>
+      <button id="pauseBtn" disabled>השהה</button>
+      <button id="undoBtn">↶ ביטול</button>
+      <button id="hintBtn">💡 רמז</button>
+    </div>
+
+    <!-- Numbers and level name are filled by slide-puzzle.js -->
+    <div id="status">
+      <span>רמה: <b id="levelName"></b></span>
+      <span>צעדים: <b id="moves">0</b></span>
+      <span>זמן: <b id="time">0</b> שניות</span>
+      <span>שיא: <b id="best">0</b></span>
+    </div>
+
+    <!-- Share of tiles already in their place -->
+    <div id="progress"><div id="progressBar"></div></div>
+
+    <!-- Wrapper keeps the settings window outside #board (which is cleared and LTR) -->
+    <div id="boardWrap">
+      <!-- Picture pieces - built by slide-puzzle.js -->
+      <div id="board"></div>
+
+      <!-- Hides the pieces while the game is paused -->
+      <div id="pauseCover" class="hidden">⏸ המשחק מושהה</div>
+
+      <!-- Settings window - the choices are built by slide-puzzle.js -->
+      <div id="settingsOverlay" class="hidden">
+        <div id="settingsPanel">
+          <h3>הגדרות משחק</h3>
+
+          <p class="settings-label">רמה</p>
+          <div id="levelChoices" class="choices"></div>
+          <p class="settings-note">שינוי רמה מתחיל משחק חדש</p>
+
+          <p class="settings-label">תמונה</p>
+          <div id="pictureChoices" class="choices"></div>
+
+          <label class="settings-toggle">
+            <input type="checkbox" id="showNumbersInput">
+            הצג מספרים על החלקים
+          </label>
+
+          <div class="settings-buttons">
+            <button id="saveSettingsBtn">שמור</button>
+            <button id="cancelSettingsBtn" class="secondary">בטל</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p id="message"></p>
+    <p id="instructions"></p>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="../js/common/games-list.js"></script>
+  <script src="../js/common/storage.js"></script>
+  <script src="../js/common/session.js"></script>
+  <script src="../js/common/layout.js"></script>
+  <script src="../js/common/game-settings.js"></script>
+  <script src="../js/games/slide-puzzle.js"></script>
+</body>
+</html>

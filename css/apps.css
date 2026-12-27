@@ -1,0 +1,213 @@
+h2 {
+  text-align: center;
+}
+
+/* User stats */
+#userStats {
+  margin-bottom: 30px;
+}
+
+#userStats table {
+  max-width: 420px;
+}
+
+/* Card with the login info, above the table */
+#userActivity {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 190px;
+  padding: 14px 20px;
+  text-align: center;
+  background-color: white;
+  border: 2px solid var(--secondary-brown);
+  border-radius: 10px;
+}
+
+.stat-title {
+  margin: 0;
+  padding-bottom: 6px;
+  font-size: 16px;
+  color: var(--secondary-brown);
+  border-bottom: 1px solid #eee;
+}
+
+.stat-items {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.stat-item b {
+  font-size: 22px;
+  color: var(--dark-blue);
+}
+
+.stat-item b.stat-small {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.stat-item span {
+  font-size: 13px;
+  color: #555;
+}
+
+/* Game cards */
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.game-card {
+  position: relative;
+  padding: 20px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--light-cream);
+  background-color: var(--dark-blue);
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.game-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+}
+
+.game-card h3 {
+  margin: 8px 0;
+  color: var(--accent-gold);
+}
+
+.game-icon {
+  font-size: 48px;
+}
+
+/* A picture icon takes the size of the emoji icons */
+.game-icon img {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: middle;
+}
+
+.game-card.disabled {
+  opacity: 0.55;
+  filter: grayscale(60%);
+  cursor: not-allowed;
+}
+
+.game-card.disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--light-cream);
+  background-color: var(--secondary-brown);
+  border-radius: 10px;
+}
+
+/* High-score table */
+#tableControls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th {
+  padding: 10px;
+  color: var(--light-cream);
+  background-color: var(--secondary-brown);
+}
+
+td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--light-cream);
+}
+
+/* Row of the logged-in user */
+tbody tr.me {
+  font-weight: bold;
+  background-color: var(--accent-gold);
+}
+
+/* Narrow screens: the table scrolls sideways inside its own box */
+@media (max-width: 700px) {
+  #tableScroll {
+    overflow-x: auto;
+  }
+
+  #tableScroll th,
+  #tableScroll td {
+    white-space: nowrap;
+  }
+}
+
+/* Narrow screens: two smaller game cards in a row */
+@media (max-width: 700px) {
+  .games {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .game-card {
+    padding: 12px 8px;
+  }
+
+  .game-card h3 {
+    font-size: 17px;
+  }
+
+  .game-card p {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .game-icon {
+    font-size: 36px;
+  }
+
+  .badge {
+    position: static;
+    display: inline-block;
+    margin-top: 8px;
+  }
+}
