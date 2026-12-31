@@ -24,10 +24,11 @@ const ARROW_HOLD_MS = 150;       // hold an arrow (key or button) this long to k
 const ARROW_REPEAT_MS = 33;      // then one step every 33 ms
 
 // ---------- options for the settings window ----------
+// points = for every good object that is caught
 const LEVELS = {
-  easy:   { name: "קל",     fallSpeed: 3, newObjectEveryMs: 1000, badChance: 0.2 },
-  medium: { name: "בינוני", fallSpeed: 5, newObjectEveryMs: 800,  badChance: 0.3 },
-  hard:   { name: "קשה",    fallSpeed: 7, newObjectEveryMs: 600,  badChance: 0.4 }
+  easy:   { name: "קל",     fallSpeed: 3, newObjectEveryMs: 1000, badChance: 0.2, points: 1 },
+  medium: { name: "בינוני", fallSpeed: 5, newObjectEveryMs: 800,  badChance: 0.3, points: 2 },
+  hard:   { name: "קשה",    fallSpeed: 7, newObjectEveryMs: 600,  badChance: 0.4, points: 3 }
 };
 
 const GOOD_OBJECTS = {
@@ -310,7 +311,7 @@ function updateGame() {
 
     if (isCaught(object)) {
       if (object.type === "good") {
-        score++;
+        score += level.points;
       } else {
         lives = Math.max(lives - 1, 0);
       }
@@ -499,7 +500,8 @@ function applySettings() {
   touchArrows.classList.toggle("hidden", !IS_TOUCH || !CONTROLS[settings.control].arrows);
   instructionsText.textContent = moveInstructions() + " תפוס " +
     GOOD_OBJECTS[settings.good].emoji + " והתחמק מ-" + BAD_OBJECTS[settings.bad].emoji +
-    "." + MISS_RULES[settings.miss].text;
+    ". ניקוד לכל " + GOOD_OBJECTS[settings.good].emoji + ": " + level.points + "." +
+    MISS_RULES[settings.miss].text;
 }
 
 function moveInstructions() {
