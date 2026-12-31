@@ -173,9 +173,8 @@ function handleCellClick(index) {
   let changed = false;
 
   if (cell.open) {
-    if (!flagMode) {
-      changed = chordCell(game, index);
-    }
+    // An open number works the same in flag mode: it can't be flagged anyway
+    changed = chordCell(game, index);
   } else if (flagMode) {
     changed = toggleFlag(game, index);
   } else {
