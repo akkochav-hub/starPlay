@@ -1,0 +1,122 @@
+h2, #message, #instructions {
+  text-align: center;
+}
+
+#controls, #status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+#controls button {
+  margin-top: 0;
+}
+
+/* Ends the game, so it must not look like the pause button beside it */
+#stopBtn {
+  background-color: var(--exit-orange);
+  color: white;
+}
+
+/* Holds the board at the size that fits the screen (set by tower.js) */
+#gameFrame {
+  position: relative;
+  margin: 0 auto;
+}
+
+/* Width, height, scale and background come from tower.js */
+#gameArea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  border-radius: 10px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* During a game a touch only drops the block: no scrolling and no zoom */
+#gameArea.playing {
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* A few small stars behind the tower */
+#gameArea::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12% 14%, white 1px, transparent 1.6px),
+    radial-gradient(circle at 78% 9%, white 1.4px, transparent 2px),
+    radial-gradient(circle at 46% 22%, white 1px, transparent 1.6px),
+    radial-gradient(circle at 90% 34%, white 1px, transparent 1.6px),
+    radial-gradient(circle at 24% 41%, white 1.4px, transparent 2px),
+    radial-gradient(circle at 63% 52%, white 1px, transparent 1.6px),
+    radial-gradient(circle at 8% 66%, white 1px, transparent 1.6px),
+    radial-gradient(circle at 92% 73%, white 1.2px, transparent 1.8px);
+  opacity: 0.6;
+}
+
+/* The whole tower; it slides down as the tower grows */
+#tower {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.25s ease-out;
+}
+
+/* Size, place and color come from tower.js */
+.block {
+  position: absolute;
+  border-radius: 4px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35), inset 0 -4px 0 rgba(0, 0, 0, 0.22);
+}
+
+.block.perfect {
+  animation: perfect 0.5s ease-out;
+}
+
+.block.falling {
+  animation: fall 0.7s ease-in forwards;
+}
+
+@keyframes perfect {
+  from {
+    filter: brightness(1.7);
+    box-shadow: 0 0 24px 6px white;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(260px) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+#flash {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent-gold);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tower {
+    transition: none;
+  }
+
+  .block.perfect {
+    animation: none;
+  }
+}

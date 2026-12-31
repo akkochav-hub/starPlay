@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/tower.css">
+  <link rel="icon" href="../media/images/logo.png">
+  <link rel="manifest" href="../manifest.json">
+  <title>starPlay - מגדל</title>
+</head>
+<body>
+  <!-- Header and footer are filled by layout.js -->
+  <header id="site-header"></header>
+  <main>
+    <h2>מגדל</h2>
+
+    <div id="controls">
+      <button id="settingsBtn" type="button">⚙️ הגדרות משחק</button>
+      <button id="startBtn" type="button">התחל</button>
+      <button id="pauseBtn" type="button" disabled>השהה</button>
+      <button id="stopBtn" type="button" disabled>הפסק</button>
+    </div>
+
+    <!-- Numbers and level name are filled by tower.js -->
+    <div id="status">
+      <span>רמה: <b id="levelName"></b></span>
+      <span>קומות: <b id="floors">0</b></span>
+      <span>ניקוד: <b id="score">0</b></span>
+      <span>שיא: <b id="best">0</b></span>
+    </div>
+
+    <!-- Sizes are set by tower.js; on a small screen the whole board is drawn smaller -->
+    <div id="gameFrame">
+      <div id="gameArea">
+        <!-- Blocks - created by tower.js -->
+        <div id="tower"></div>
+        <div id="flash" class="hidden"></div>
+      </div>
+
+      <!-- Settings window - the choices are built by tower.js -->
+      <div id="settingsOverlay" class="hidden">
+        <div id="settingsPanel">
+          <h3>הגדרות משחק</h3>
+
+          <p class="settings-label">רמה (מהירות)</p>
+          <div id="levelChoices" class="choices"></div>
+
+          <p class="settings-label">צבעי הקוביות</p>
+          <div id="colorChoices" class="choices"></div>
+
+          <p class="settings-label">צבע רקע</p>
+          <div id="backgroundChoices" class="choices"></div>
+
+          <div class="settings-buttons">
+            <button id="saveSettingsBtn" type="button">שמור</button>
+            <button id="cancelSettingsBtn" type="button" class="secondary">בטל</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p id="message"></p>
+    <p id="instructions"></p>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="../js/common/games-list.js"></script>
+  <script src="../js/common/storage.js"></script>
+  <script src="../js/common/session.js"></script>
+  <script src="../js/common/layout.js"></script>
+  <script src="../js/common/game-settings.js"></script>
+  <script src="../js/games/tower-logic.js"></script>
+  <script src="../js/games/tower.js"></script>
+</body>
+</html>

@@ -27,13 +27,14 @@ Closing the site does not change the repository. Each visitor's users and scores
 - `html/catch-stars.html` - Catch Stars (motion game, with a settings window: level, objects, price of a miss, board background and basket control)
 - `html/slide-puzzle.html` - Slide Puzzle (logic game, with a settings window: level, picture and numbers)
 - `html/minesweeper.html` - Minesweeper (logic game, with a settings window: level, mine, flag and board color)
+- `html/tower.html` - Tower (motion game, with a settings window: level, block colors and board background)
 - `html/account.html` - account details: username, name, email and password
 
 ## Data
 - **localStorage** - key `users`: an object of all users, by a permanent `id`.
   Each user: id, username, fullName, email, password, failedLogins, blockedUntil,
-  loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays }, minesweeper: { best, plays } }.
-  settings: { catchStars: { level, good, bad, miss, background, control }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - saved from each game's settings window.
+  loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays }, minesweeper: { best, plays }, tower: { best, plays } }.
+  settings: { catchStars: { level, good, bad, miss, background, control }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background }, tower: { level, color, background } } - saved from each game's settings window.
   The `id` is not shown to users. It never changes and is never reused, so each user is
   identified forever, even after changing the username.
   Key `nextUserId`: the id for the next new user.

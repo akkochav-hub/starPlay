@@ -29,13 +29,14 @@
 - ‏`html/catch-stars.html` ‏- תפוס כוכבים (משחק תנועה, עם חלון הגדרות: רמה, פריטים, עונש על פספוס, צבע רקע ושליטה בסל)
 - ‏`html/slide-puzzle.html` ‏- פאזל הזזה (משחק לוגיקה, עם חלון הגדרות: רמה, תמונה ומספרים)
 - ‏`html/minesweeper.html` ‏- שולה מוקשים (משחק לוגיקה, עם חלון הגדרות: רמה, מוקש, דגל וצבע לוח)
+- ‏`html/tower.html` ‏- מגדל (משחק תנועה, עם חלון הגדרות: רמה, צבעי קוביות וצבע רקע)
 - ‏`html/account.html` ‏- פרטי משתמש: שם משתמש, שם מלא, מייל וסיסמה
 
 ## נתונים
 - ‏**localStorage** ‏- המפתח `users`: אובייקט של כל המשתמשים, לפי `id` קבוע.
   לכל משתמש: id, username, fullName, email, password, failedLogins, blockedUntil,
-  loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays }, minesweeper: { best, plays } }.
-  settings: { catchStars: { level, good, bad, miss, background, control }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background } } - נשמר מחלון ההגדרות של כל משחק.
+  loginCount, lastLogin, games: { catchStars: { best, plays }, slidePuzzle: { best, plays }, minesweeper: { best, plays }, tower: { best, plays } }.
+  settings: { catchStars: { level, good, bad, miss, background, control }, slidePuzzle: { level, picture, showNumbers }, minesweeper: { level, mine, flag, background }, tower: { level, color, background } } - נשמר מחלון ההגדרות של כל משחק.
   ה-`id` לא מוצג למשתמשים. הוא לא משתנה ולא ניתן שוב למישהו אחר, כך שכל משתמש
   מזוהה לתמיד, גם אחרי שינוי שם המשתמש.
   המפתח `nextUserId`: ה-id של המשתמש החדש הבא.

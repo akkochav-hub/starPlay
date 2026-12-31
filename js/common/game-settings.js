@@ -1,4 +1,4 @@
-// Shared helpers for game settings windows (used by catch-stars, slide-puzzle and minesweeper)
+// Shared helpers for game settings windows (used by all the games)
 
 // True on phones and tablets: the main way to point is a finger
 const IS_TOUCH = window.matchMedia("(pointer: coarse)").matches;
