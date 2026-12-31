@@ -5,7 +5,7 @@
 
 **לכניסה לאתר: [starPlay](https://akkochav-hub.github.io/starPlay/)**
 
-[English](README.md) | [הערות ורעיונות לפיתוח](IDEAS.he.md)
+[English](../README.md) | [הערות ורעיונות לפיתוח](IDEAS.he.md)
 
 ## מחבר
 - ‏עקיבא כוכב
@@ -66,7 +66,8 @@ link.click();
 - ‏`js/pages/` ‏- הלוגיקה של העמודים
 - ‏`js/games/` ‏- הלוגיקה של המשחקים
 - ‏`media/` ‏- תמונות וצלילים
-- ‏`manifest.json` ‏- שם, צבעים וסמלים להתקנת האתר באינטרנט כאפליקציה (דורש אינטרנט)
+- ‏`media/manifest.json` ‏- שם, צבעים וסמלים להתקנת האתר באינטרנט כאפליקציה (דורש אינטרנט)
+- ‏`docs/` ‏- המסמך הזה, וההערות והרעיונות לפיתוח
 - ‏`starPlay-offline/` ‏- בניית `starPlay.zip`, עותק לשליחה שעובד בלי שרת (לחיצה כפולה על `CLICK-ME.bat`, בווינדוס)
 
 בלי ספריות ‏- HTML, CSS ו-JavaScript בלבד.

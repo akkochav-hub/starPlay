@@ -3,7 +3,7 @@ A games website - a hobby project (JavaScript + DOM).
 
 **Play online: [akkochav-hub.github.io/starPlay](https://akkochav-hub.github.io/starPlay/)**
 
-[עברית](README.he.md) | [Notes and ideas (Hebrew)](IDEAS.he.md)
+[עברית](docs/README.he.md) | [Notes and ideas (Hebrew)](docs/IDEAS.he.md)
 
 ## Author
 - Akiva Kochav
@@ -64,7 +64,8 @@ link.click();
 - `js/pages/` - page logic
 - `js/games/` - game logic
 - `media/` - images and sounds
-- `manifest.json` - name, colors and icons for installing the online site as an app (needs internet)
+- `media/manifest.json` - name, colors and icons for installing the online site as an app (needs internet)
+- `docs/` - the Hebrew README, notes and ideas
 - `starPlay-offline/` - builds `starPlay.zip`, a copy to send that runs without a server (double-click `CLICK-ME.bat`, Windows)
 
 No libraries - plain HTML, CSS and JavaScript only.
