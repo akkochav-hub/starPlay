@@ -312,8 +312,10 @@ function updateGame() {
     if (isCaught(object)) {
       if (object.type === "good") {
         score += level.points;
+        playSound("catchGood");
       } else {
         lives = Math.max(lives - 1, 0);
+        playSound("hit");
       }
     } else if (object.y <= AREA_HEIGHT) {
       stillFalling.push(object);        // not caught and not past the bottom
@@ -336,6 +338,9 @@ function missGoodObject() {
   let rule = MISS_RULES[settings.miss];
   score = Math.max(score - rule.points, 0);
   lives = Math.max(lives - rule.lives, 0);
+  if (settings.miss !== "none") {
+    playSound("missGood");
+  }
 }
 
 // True if the object's square overlaps the basket's square
@@ -357,6 +362,8 @@ function endGame() {
   removeAllObjects();
 
   let isNewBest = recordGameResult(currentUser.id, "catchStars", score);
+  // Out of lives: wait for the sound of the last hit
+  playSound(isNewBest ? "record" : "over", { delay: lives <= 0 ? 0.3 : 0 });
   if (isNewBest) {
     bestText.textContent = score;
     messageText.textContent = "שיא חדש! ניקוד: " + score;

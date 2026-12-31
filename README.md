@@ -39,7 +39,8 @@ Closing the site does not change the repository. Each visitor's users and scores
   identified forever, even after changing the username.
   Key `nextUserId`: the id for the next new user.
   Key `guestUser`: temporary user object for guest mode (id `"guest"`, deleted on logout or regular login).
-  All access goes through the helper functions in `js/common/storage.js`.
+  Key `soundSettings`: { volume, muted }, one choice for the whole site (see `js/common/sounds.js`).
+  All access to user data goes through the helper functions in `js/common/storage.js`.
 - **cookie** - `currentUserId`: the logged-in user's id, for one hour.
   Opened directly from a file: key `currentUserSession` in localStorage instead (id and end time).
 
@@ -59,7 +60,7 @@ link.click();
 
 ## Structure
 - `css/` - `main.css` (shared) + one file per page
-- `js/common/` - shared code (storage, session, layout, game-settings, games-list)
+- `js/common/` - shared code (storage, session, layout, game-settings, games-list, sounds)
 - `js/pages/` - page logic
 - `js/games/` - game logic
 - `media/` - images and sounds

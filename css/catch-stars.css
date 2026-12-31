@@ -78,7 +78,7 @@ h2, #message, #instructions {
     display: grid;
     grid-template-columns: auto 1fr;
     align-items: center;
-    gap: 10px 14px;
+    gap: 7px 14px;
     max-width: 560px;
   }
 

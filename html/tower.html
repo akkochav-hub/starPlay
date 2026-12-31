@@ -20,6 +20,7 @@
       <button id="startBtn" type="button">התחל</button>
       <button id="pauseBtn" type="button" disabled>השהה</button>
       <button id="stopBtn" type="button" disabled>הפסק</button>
+      <button id="soundBtn" type="button"></button>
     </div>
 
     <!-- Numbers and level name are filled by tower.js -->
@@ -52,6 +53,9 @@
           <p class="settings-label">צבע רקע</p>
           <div id="backgroundChoices" class="choices"></div>
 
+          <p class="settings-label"><label for="volumeInput">עוצמת הצליל</label></p>
+          <div class="choices"><input type="range" id="volumeInput" min="0" max="100" step="10"></div>
+
           <div class="settings-buttons">
             <button id="saveSettingsBtn" type="button">שמור</button>
             <button id="cancelSettingsBtn" type="button" class="secondary">בטל</button>
@@ -70,6 +74,7 @@
   <script src="../js/common/session.js"></script>
   <script src="../js/common/layout.js"></script>
   <script src="../js/common/game-settings.js"></script>
+  <script src="../js/common/sounds.js"></script>
   <script src="../js/games/tower-logic.js"></script>
   <script src="../js/games/tower.js"></script>
 </body>

@@ -305,6 +305,19 @@ button:disabled {
   background-color: var(--accent-gold);
 }
 
+/* Mute button and volume, used by sounds.js */
+#soundBtn {
+  padding: 10px 14px;
+}
+
+#volumeInput {
+  width: 170px;
+  height: 30px;
+  margin: 0;
+  accent-color: var(--secondary-brown);
+  cursor: pointer;
+}
+
 .color-swatch {
   display: inline-block;
   width: 12px;

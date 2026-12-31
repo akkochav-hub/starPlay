@@ -98,6 +98,28 @@ h2, #message, #instructions {
   }
 }
 
+/* Settings window: compact, so it fits in the narrow board without scrolling */
+#settingsPanel {
+  padding: 10px 12px;
+}
+
+#settingsPanel h3 {
+  margin-bottom: 4px;
+}
+
+#settingsPanel .settings-label {
+  margin: 8px 0 4px;
+}
+
+#settingsPanel .choices button {
+  padding: 5px 10px;
+  font-size: 14px;
+}
+
+#settingsPanel .settings-buttons {
+  margin-top: 8px;
+}
+
 #flash {
   position: absolute;
   top: 24px;

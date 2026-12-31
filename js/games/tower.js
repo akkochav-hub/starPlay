@@ -174,10 +174,24 @@ function drop() {
   if (result.type === "perfect") {
     showPerfect(result.grew, floor);
   }
+  playDropSound(result);
   if (result.type === "miss") {
     endGame();
   } else {
     drawGame();
+  }
+}
+
+// Every perfect drop in a row plays a higher note
+function playDropSound(result) {
+  if (result.type === "miss") {
+    playSound("fall");
+  } else if (result.type === "cut") {
+    playSound("place");
+  } else if (result.grew) {
+    playSound("grow");
+  } else {
+    playSound("perfect", { step: game.streak - 1 });
   }
 }
 
@@ -193,6 +207,13 @@ function endGame() {
   let isNewBest = recordGameResult(currentUser.id, "tower", game.score);
   if (isNewBest) {
     bestText.textContent = game.score;
+  }
+  // After a miss the falling sound comes first, and it also says that the game is over
+  let missed = game.status === "over";
+  if (isNewBest) {
+    playSound("record", { delay: missed ? 0.6 : 0 });
+  } else if (!missed) {
+    playSound("over");
   }
   messageText.textContent = (isNewBest ? "שיא חדש! " : "המשחק נגמר! ") +
     "קומות: " + getFloors(game) + ", ניקוד: " + game.score;
